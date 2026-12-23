@@ -274,6 +274,8 @@ function mount(target) {
   initCommon();
   if (ST) ST.refresh();
   app.focus({ preventScroll: true });
+  // let the optional editor (editor.js) re-apply saved edits to the fresh view
+  document.dispatchEvent(new CustomEvent('portfolio:mount', { detail: { type: target.type, slug: target.slug || '', lang: LANG } }));
 }
 
 function afterHomeMount(from) {
