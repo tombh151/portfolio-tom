@@ -163,6 +163,7 @@ function setMode(m) {
 function open() {
   if (on) return;
   on = true;
+  const f = $('.ed-fab'); if (f) f.style.display = 'none';
   document.documentElement.classList.add('ed-on');
   if (!$('#ed-css')) { const st = document.createElement('style'); st.id = 'ed-css'; st.textContent = CSS; document.head.appendChild(st); }
   bar = document.createElement('div');
@@ -191,6 +192,7 @@ function close() {
   bar && bar.remove(); bar = null;
   const t = $('.ed-tip'); t && t.remove();
   hover(null);
+  const f = $('.ed-fab'); if (f) f.style.display = '';
 }
 
 function onBar(e) {
@@ -443,4 +445,11 @@ function exportPanel() {
 }
 
 if (/[?&]edit\b/.test(location.search)) addEventListener('load', () => setTimeout(open, 600));
+
+/* preview only: a small always-visible button to open the editor */
+const fab = document.createElement('button');
+fab.type = 'button'; fab.className = 'ed-fab'; fab.textContent = '✎ עריכה';
+fab.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:99999;padding:10px 16px;border:0;background:#111;color:#fff;font:600 14px/1 Heebo,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.25)';
+fab.addEventListener('click', open);
+document.body.appendChild(fab);
 })();
