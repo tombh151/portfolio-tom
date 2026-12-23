@@ -683,7 +683,6 @@ function setLang(lang) {
   const root = document.documentElement;
   root.lang = LANG; root.dir = LANG === 'en' ? 'ltr' : 'rtl';
   headerText();
-  try { localStorage.setItem('portfolio-lang', LANG); } catch (_) {}
 }
 async function switchLang() {
   if (busy) return;
@@ -849,9 +848,8 @@ addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { fit
 
 /* ───────── boot ───────── */
 async function boot() {
-  let saved = 'he';
-  try { saved = localStorage.getItem('portfolio-lang') || 'he'; } catch (_) {}
-  setLang(saved);
+  // the site always opens in Hebrew; English is one click away
+  setLang('he');
   $('#loaderA').textContent = S.introA;
   $('#loaderB').textContent = S.introB;
   initHeader(); initCursor(); initLB();
