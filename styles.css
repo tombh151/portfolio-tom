@@ -504,3 +504,18 @@ html[lang="en"] .principles span,html[lang="en"] .principles span:first-child,ht
   font:500 clamp(15px,1.1vw,17px)/1.5 var(--f-text);letter-spacing:.01em;display:inline-flex;align-items:center}
 html[lang="en"] .principles span:not(:last-child)::after,html[lang="en"] .tags li:not(:last-child)::after{
   content:'';width:5px;height:5px;margin:0 14px;background:var(--c);flex:none}
+
+/* ───────── more prominent: language switch, contact button, contact details ───────── */
+.lang{box-shadow:0 0 0 2px var(--ink);font-weight:800;font-size:13px;padding:0 18px}
+.lang[lang="he"]{font-size:14px}
+#hdrContact{background:var(--blue);color:var(--white);font-size:15px;font-weight:800;padding:0 24px;gap:9px}
+#hdrContact::before{content:'';width:9px;height:9px;background:var(--yellow);flex:none}
+#hdrContact:hover,#hdrContact:focus-visible{background:var(--ink)}
+.contact__mail,.contact__phone{font:600 clamp(24px,3vw,44px)/1.15 var(--f-text)}
+.contact__sep{height:clamp(30px,3vw,44px)}
+@media(max-width:760px){
+  .lang{padding:0 10px}
+  #hdrContact{font-size:13px;padding:0 14px;gap:7px}
+  #hdrContact::before{width:7px;height:7px}
+  .contact__mail,.contact__phone{font-size:clamp(20px,6vw,28px)}
+}
